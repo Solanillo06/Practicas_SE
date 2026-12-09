@@ -6,9 +6,14 @@ para ver  <tu_busid> que es un número en el formato 1-8 (pueden ser otros núme
 para comprobar
 
 **Paso 1**
+- En ubuntu: make
 - Se dejan pulsados a la vez INT0 y RESET en la placa
-- Después de 3 segundos se suelta el INT0
+- Después de unos segundos se suelta el RESET
 - En otra terminal ubuntu: make flash
 Si da error puede ser que en el Makefile esté puesto el programador incorrecto (cmsis-dap.cfg es el blanco y jlink.cfg es el negro)
-- En una terminal ubuntu: openocd -f interface/cmsis-dap.cfg -f mcb2300.cfg
+- En ubuntu: openocd -f interface/cmsis-dap.cfg -f mcb2300.cfg
 
+**Paso Opcional**
+En caso de tener que volver a compilar, se hace: make clean
+Y de nuevo: make
+make flash
