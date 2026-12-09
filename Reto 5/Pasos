@@ -8,5 +8,7 @@ para comprobar
 **Paso 1**
 - Se dejan pulsados a la vez INT0 y RESET en la placa
 - Después de 3 segundos se suelta el INT0
-- En una terminal ubuntu: openocd -f interface/cmsis-dap.cfg -f mcb2300.cfg
 - En otra terminal ubuntu: make flash
+Si da error puede ser que en el Makefile esté puesto el programador incorrecto (cmsis-dap.cfg es el blanco y jlink.cfg es el negro)
+- En una terminal ubuntu: openocd -f interface/cmsis-dap.cfg -f mcb2300.cfg
+
