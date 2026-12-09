@@ -17,3 +17,8 @@ Si da error puede ser que en el Makefile esté puesto el programador incorrecto 
 En caso de tener que volver a compilar, se hace: make clean
 Y de nuevo: make
 make flash
+
+**Paso 2**
+Para los mensajes utilizamos minicom.
+- En una nueva terminal ubuntu: minicom -D /dev/ttyUSB0 -b 9600
+
