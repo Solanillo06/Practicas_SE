@@ -158,10 +158,11 @@ int main(void)
         PCON |= (1u << 0); // pone el bit 0 de PCON (Idle mode) para detener la CPU hasta que salte una interrupcion (boton o timer).
         if(flags)
         {
-            if (flags & (1u << 0))
+            if (flags & (1u << 0)){
                 uart_print(&myUart1, "boton pulsado! Nuevo periodo (s): "); // Solo avisaba de que se habia pulsado el boton, pero en el Reto 5 hay que informar por pantalla de cual es el nuevo periodo seleccionado (1, 2, 4, 8, 16 o 32 segundos).
                 uart_print(&myUart1, uint8_tToString((uint8_t)(periodos_ms[idx_periodo] / 1000u))); // Incluido
                 uart_print(&myUart1, "\r\n");
+            }
             //else
             if (flags & (1u << 1)){ // Incluido: cambiamos el else de antes por otro if
                 counter++; // Inlcuido: antes estaba fuera del else
