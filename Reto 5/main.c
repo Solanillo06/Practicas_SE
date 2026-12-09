@@ -88,7 +88,7 @@ void irq_handler_c(void)
 }
 
 /* Required by startup.S */
-void fiq_handler_c(void)
+void fiq_handler_c(void) //Poner que es esto 
 {
     for (;;) {
     }
