@@ -8,4 +8,5 @@ para comprobar
 **Paso 1**
 - Se dejan pulsados a la vez INT0 y RESET en la placa
 - Después de 3 segundos se suelta el INT0
-- En ubuntu: make flash
+- En una terminal ubuntu: openocd -f interface/cmsis-dap.cfg -f mcb2300.cfg
+- En otra terminal ubuntu: make flash
