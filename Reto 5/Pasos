@@ -6,3 +6,6 @@ para ver  <tu_busid> que es un número en el formato 1-8 (pueden ser otros núme
 para comprobar
 
 **Paso 1**
+- Se dejan pulsados a la vez INT0 y RESET en la placa
+- Después de 3 segundos se suelta el INT0
+- En ubuntu: make flash
