@@ -1,0 +1,8 @@
+**Paso 0**
+- En powershell admin: usbipd list
+para ver  <tu_busid> que es un número en el formato 1-8 (pueden ser otros números)usbipd bind --busid <tu_busid>
+- usbipd attach --wsl --busid  <tu_busid>
+- En la terminal de ubuntu: lsusb
+para comprobar
+
+**Paso 1**
