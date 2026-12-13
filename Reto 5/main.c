@@ -71,7 +71,7 @@ void irq_handler_c(void)
     {
         idx_periodo = (uint8_t)((idx_periodo + 1u) % num_periodos); // Incluido: El reto pide que al pulsar EINT0 cambie ciclicamente el tiempo entre 1, 2, 4, 8, 16 y 32 segundos. Esto suma 1 a idx_periodo y calcula el resto (%) entre num_periodos (6). Asi pasa 0 -> 1 -> 2 -> 3 -> 4 -> 5, y cuando llega a 5 (32 s), (5 + 1) % 6 da 0 (vuelve a 1 s). El (uint8_t) es para ajustar el tipo a 8 bits sin avisos del compilador.
         T0MR0 = periodos_ms[idx_periodo]; // Incluido: Escribe el nuevo tiempo en milisegundos dentro del registro de comparacion T0MR0.
-        T0TC = 0;              // El enunciado pide que al pulsar EINT0 se resetee el timer.
+        T0TC = 0;              // El enunciado pide que al pulsar EINT0 se resetee el contador del timer.
         T0IR = 0xFFu;            // Incluido: Por seguridad, si justo al pulsar el boton habia alguna bandera de interrupcion pendiente en el Timer 0, limpiar T0IR evita que quede una interrupcion "colgada" o falsa al cambiar de tiempo.
         flags |= (1u << 0);      // Enciende el bit 0 de flags para avisar al bucle while(1) del main de que se ha pulsado el boton y pueda imprimir el aviso por UART.
         EXTINT = (1u << 0);      // En el LPC2378, las interrupciones externas dejan marcado su flag en EXTINT. Si no escribes 1 en el bit 0 de EXTINT para limpiarlo, la interrupcion del boton se quedaria disparandose una y otra vez.
@@ -105,7 +105,7 @@ int main(void)
     /* Puerto 2: bits 0..7 como salida para LEDs; bit 10 (en FIO2DIR1 bit 2) como entrada */
     FIO2DIR0 = 255u; // Pone a 1 los 8 bits a la vez, configurando los 8 LEDs como salida.
     FIO2DIR1 &= ~(1u << 2); // El bit 2 de este registro corresponde a P2.10 (el boton). Con &= ~(1u << 2) ponemos ese bit a 0 para asegurar que el pin del boton sea entrada.
-    PINMODE4 &= ~(3u << 20); // Pone a 00 los bits 21:20 de PINMODE4, activando la resistencia interna de pull-up en P2.10 para que el pin tenga un nivel alto estable cuando el boton no esta pulsado.
+    PINMODE4 &= ~(3u << 20); // Pone a 00 los bits 21:20 de PINMODE4, activando la resistencia interna de pull-up en P2.10 para que el pin tenga un nivel alto estable cuando el boton no esta pulsado (flanco de bajada).
 
     /* Apagamos todos los LEDs al inicio */
     FIO2CLR0 = 0xFFu; // Escribe unos en los 8 bits de FIO2CLR0 para apagar todos los LEDs al arrancar el programa antes de empezar a mostrar nada.
@@ -155,13 +155,13 @@ int main(void)
     while(1)
     {
         uart_print(&myUart1, "me voy a dormir! \r\n");
-        PCON |= (1u << 0); // pone el bit 0 de PCON (Idle mode) para detener la CPU hasta que salte una interrupcion (boton o timer).
-        if(flags)
+        PCON |= (1u << 0); // pone a 1 el bit 0 de PCON (Idle mode) para detener la CPU hasta que salte una interrupcion (boton o timer).
+        if(flags) 
         {
             if (flags & (1u << 0)){
                 uart_print(&myUart1, "boton pulsado! Nuevo periodo (s): "); // Solo avisaba de que se habia pulsado el boton, pero en el Reto 5 hay que informar por pantalla de cual es el nuevo periodo seleccionado (1, 2, 4, 8, 16 o 32 segundos).
                 uart_print(&myUart1, uint8_tToString((uint8_t)(periodos_ms[idx_periodo] / 1000u))); // Incluido
-                uart_print(&myUart1, "\r\n");
+                uart_print(&myUart1, "\r\n"); // "\r" para empezar por el principio de la linea (si no puede saltar a la linea de abajo pero que se quede como en escalera con la linea anterior)
             }
             //else
             if (flags & (1u << 1)){ // Incluido: cambiamos el else de antes por otro if
